@@ -120,3 +120,9 @@ site text and official documents are in English (official documents also get a K
     full screen"; `/qr/` is a full-screen page for showing on a phone (noindex). Scans appear in GA4 as source "qr".
     Marketing drafts for later (owner put them on hold): `docs/marketing/upwork_profile.md`,
     `docs/marketing/google_business_profile.md`.
+17. 2026-11-27 GA4 settings (owner approved): event data retention changed from 2 to 14 months. Internal traffic rule
+    "Owner home" (traffic_type internal) in the Google tag settings, covering the owner's home IPv6 /64 prefix and
+    home IPv4 address (addresses kept out of git; a new ISP address needs a rule update), and the "Internal Traffic"
+    data filter switched from Testing to Active (exclude; not retroactive and not undoable for excluded data). First
+    look at the data (Oct 30 to Nov 26): 7 users, 13 sessions, 37 views, all Direct; 3 users from Sterling Heights
+    (likely the owner), others from US cities and the Philippines; no form submissions or QR scans yet.
