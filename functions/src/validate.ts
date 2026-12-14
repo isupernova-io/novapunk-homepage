@@ -1,7 +1,7 @@
 // Checks a project request from the website form. Kept free of Firebase imports so it can be unit tested.
 
 export const OPTIONS = {
-  service: ["AI agent", "Data and cloud", "Analytics or forecasting", "Website", "Not sure yet"],
+  service: ["AI agent", "AI education content", "Data and cloud", "Analytics or forecasting", "Website", "Not sure yet"],
   deadline: ["As soon as possible", "Within 1 month", "1 to 3 months", "Flexible"],
   budget: ["Under $1,000", "$1,000 to $3,000", "$3,000 to $7,000", "$7,000 to $15,000", "$15,000 or more", "Not sure yet"],
 } as const; // same values as src/config/request.ts in the site

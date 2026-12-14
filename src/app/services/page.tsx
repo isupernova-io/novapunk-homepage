@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Services" };
 export default function Services() {
   return <>
     <PageIntro eyebrow="Services" title="Custom AI and web development for your business.">
-      <p>From AI workflows and data systems to custom websites, NovaPunk scopes each engagement around your requirements, constraints, and intended outcomes.</p>
+      <p>From AI workflows and AI education content to custom websites, NovaPunk scopes each engagement around your requirements, constraints, and intended outcomes.</p>
     </PageIntro>
     <ServiceOverview />
     <HowWeWork />

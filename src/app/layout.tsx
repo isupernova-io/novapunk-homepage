@@ -29,12 +29,12 @@ export const metadata: Metadata = {
   },
   icons: { icon: favicon.src },
   description:
-    "Custom AI World Models for Real Work. NovaPunk LLC provides custom AI agents, workflow automation, predictive analytics, data engineering, and business simulation.",
+    "Custom AI World Models for Real Work. NovaPunk LLC provides custom AI agents, workflow automation, predictive analytics, business simulation, and AI education content.",
   keywords: [
     "custom AI engineering",
     "AI agents",
     "AI world models",
-    "data engineering",
+    "AI education content",
     "predictive analytics",
   ],
   authors: [{ name: "NovaPunk LLC" }],

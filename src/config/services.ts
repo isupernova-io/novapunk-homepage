@@ -1,3 +1,5 @@
+import { YOUTUBE_URL } from "@/config/constants";
+
 export const services = [
   {
     slug: "custom-ai-agents", category: "AI Agents", title: "Custom AI Agents",
@@ -16,9 +18,11 @@ export const services = [
     demo: "Retail, energy & traffic scenarios", deliverables: "EDA & visualizations · Forecasts · Scenario analysis",
   },
   {
-    slug: "cloud-data-ai", category: "Cloud & Data Engineering", title: "Cloud Data Architecture & Engineering",
-    description: "Connect operational systems to analytics and AI through a deliberate cloud data architecture. We design schemas and warehouse models, migrate data, implement CDC and SQL transformation pipelines, and orchestrate and validate the flow using GCP services such as Cloud SQL, BigQuery, Datastream, and Dataform.",
-    demo: "GCP architecture, CDC & analytical pipelines", deliverables: "Data modelling & migration · CDC & transformations · Orchestration & validation",
+    slug: "ai-education-content", category: "AI Education", title: "AI Education Content Production",
+    description: "Turn an AI product, tool, or method into clear, practical learning content. We plan, build, and record real working examples, then produce narrated videos, short clips, and captions that show people step by step how to use AI in their own work.",
+    deliverables: "Hands-on tutorial scripts · Narrated videos & Shorts · Captions in several languages",
+    example: "Our YouTube channel, NovaPunk AI, publishes follow-along episodes where real AI world models are built with Claude Code, from a ramen shop forecast to a MuJoCo serving robot, with English, Spanish, and Korean captions.",
+    exampleUrl: YOUTUBE_URL, exampleLinkText: "Watch the NovaPunk AI channel",
   },
   {
     slug: "custom-website-development", category: "Web Development", title: "Custom Website Development",

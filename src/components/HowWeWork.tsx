@@ -5,7 +5,7 @@ import Link from "next/link";
 export const projectTypes = [
   { type: "Small automation or fix", examples: "Data cleaning scripts, improving an existing chatbot, API integrations", time: "1 to 2 weeks" },
   { type: "AI agent development", examples: "Document Q&A (RAG), workflow automation agents, a demo web front end", time: "1 to 3 months, depending on the request" },
-  { type: "Data and cloud work", examples: "Data pipelines, deployment on AWS or Google Cloud, cloud cost review", time: "2 to 4 weeks" },
+  { type: "AI education content", examples: "A tutorial video for your AI product, a short explainer series, captions in several languages", time: "1 to 3 weeks per video" },
   { type: "Website", examples: "Company site, landing page, deployment in your own cloud", time: "2 to 4 weeks" },
 ] as const;
 

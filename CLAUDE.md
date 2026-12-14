@@ -126,3 +126,16 @@ site text and official documents are in English (official documents also get a K
     data filter switched from Testing to Active (exclude; not retroactive and not undoable for excluded data). First
     look at the data (Oct 30 to Nov 26): 7 users, 13 sessions, 37 views, all Direct; 3 users from Sterling Heights
     (likely the owner), others from US cities and the Philippines; no form submissions or QR scans yet.
+18. 2026-12-14 YouTube channel and a new service (owner): Home hero has a one-line link "New: we launched our YouTube
+    channel, NovaPunk AI" to https://www.youtube.com/@NovaPunkAI (`YOUTUBE_URL` in `src/config/constants.ts`). The
+    Cloud Data Architecture & Engineering service (no requests so far) is replaced in slot 04 by "AI Education Content
+    Production" (example: the channel, with a link). About names the channel; site description, Services intro, QR
+    page, How we work row ("AI education content", 1 to 3 weeks per video) and the request form choice follow.
+    `public/demos/cloud-data-ai.html` stays online but is no longer linked from the other demo pages (the generator
+    output no longer matches the committed demo pages, so they were edited by hand; `content/service-demos.json` still
+    holds the old entry). `functions/src/validate.ts` accepts "AI education content" (and still "Data and cloud"):
+    deploy the function before pushing, or the new form choice is rejected.
+19. 2026-12-14 function deployed (`firebase deploy --only functions`, CLI 15.33.0, signed-in owner account): the live
+    /api/request now accepts "AI education content" (checked with a request whose timeline was invalid on purpose, so
+    nothing was stored: it answered "Please choose a timeline."; an unknown service still gets "Please choose what you
+    need."). Safe to push.

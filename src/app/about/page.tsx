@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageIntro from "@/components/PageIntro";
+import { YOUTUBE_URL } from "@/config/constants";
 export const metadata: Metadata = {
   title: "About",
   description: "NovaPunk LLC develops World Model-based AI and custom technology to turn real-world data into new insights and business value. Michigan, USA.",
@@ -9,8 +10,9 @@ export default function About() {
     <PageIntro eyebrow="About NovaPunk LLC" title="World Model-based AI. Real-world value.">
       <div className="space-y-5">
         <p>NovaPunk LLC provides World Model-based AI services and custom technology designed to increase the value of your business. We start with reality: your data, your operations, and the decisions you need to make.</p>
-        <p>Our World Model approach represents how a business or physical environment changes, helping you explore possible outcomes before taking action. We combine this approach with AI agents, analytics, and data engineering to turn new AI technology into practical applications.</p>
+        <p>Our World Model approach represents how a business or physical environment changes, helping you explore possible outcomes before taking action. We combine this approach with AI agents and analytics to turn new AI technology into practical applications.</p>
         <p>We look for new insights in your data and develop services that help you act on them. Our aim is to improve decisions, uncover opportunities, and support greater efficiency, profitability, and long-term business value.</p>
+        <p>We also teach what we build. Our YouTube channel, <a href={YOUTUBE_URL} target="_blank" rel="noopener" className="text-primary font-semibold hover:underline">NovaPunk AI (@NovaPunkAI)</a>, shows step by step how real AI world models are built with Claude Code, with captions in English, Spanish, and Korean.</p>
       </div>
     </PageIntro>
     <section className="lg:px-7.5 md:px-5 px-4"><div className="container px-6 md:px-10 py-16 space-y-6">

@@ -15,7 +15,7 @@ export default function QrPage() {
             className="w-[min(80vw,320px)] h-auto" />
         </div>
         <p className="text-xl text-default-900 font-semibold">novapunkai.com</p>
-        <p className="text-default-600">Custom AI agents and data systems, built on request.</p>
+        <p className="text-default-600">Custom AI agents and AI education content, built on request.</p>
         <Link href="/" className="inline-block text-primary font-semibold">Back to the home page →</Link>
       </div>
     </section>

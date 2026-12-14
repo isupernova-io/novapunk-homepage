@@ -47,7 +47,7 @@ export default function ServiceOverview({ featuredVideo = true }: { featuredVide
       <div className="container px-6 md:px-10 py-16">
         <p className="text-primary text-sm uppercase tracking-wider mb-3">Services</p>
         <h2 className="text-3xl md:text-4xl mb-4">AI built around your business.</h2>
-        <p className="max-w-175 leading-relaxed mb-8">We build custom AI software, data systems, and websites around your business requirements. Explore our services and examples of our work below.</p>
+        <p className="max-w-175 leading-relaxed mb-8">We build custom AI software, AI education content, and websites around your business requirements. Explore our services and examples of our work below.</p>
         <div className="grid md:grid-cols-2 gap-6">
           {services.map((service, index) => {
             // A service with featured projects shows them under its card instead of an example footer, and the card is
@@ -65,7 +65,12 @@ export default function ServiceOverview({ featuredVideo = true }: { featuredVide
                   {"demo" in service ? (
                     <p className="text-primary font-semibold group-hover:underline">{service.demo} <span aria-hidden="true">→</span></p>
                   ) : (
-                    <p className="text-default-900">{service.example}</p>
+                    <>
+                      <p className="text-default-900">{service.example}</p>
+                      {"exampleUrl" in service && (
+                        <a href={service.exampleUrl} target="_blank" rel="noopener" className="inline-block mt-3 text-primary font-semibold hover:underline">{service.exampleLinkText} <span aria-hidden="true">↗</span></a>
+                      )}
+                    </>
                   )}
                 </div>
               )}
