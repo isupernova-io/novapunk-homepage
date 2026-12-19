@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Private demo | NovaPunk LLC</title>
+<style>
+:root{--ink:#111a33;--muted:#4a5470;--accent:#2456d6;--line:#e3e7f0;--surface:#f6f8fc}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:16px/1.7 'Segoe UI',Arial,sans-serif}
+a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+header img{height:34px}.tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.gate{max-width:420px;margin:90px auto;padding:32px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.gate h1{font-size:24px;margin:0 0 8px}.gate p{color:var(--muted);margin:0 0 20px}
+.gate form{display:flex;gap:10px}.gate input{flex:1;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px}
+.gate button{font:inherit;padding:10px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.err{color:#c0392b;min-height:1.7em;margin:10px 0 0!important}
+.hero{padding:56px 0 24px}.eyebrow{color:var(--accent);font-weight:600;margin:0}.hero h1{font-size:40px;line-height:1.2;margin:8px 0 16px}
+.subtitle{font-size:19px;color:var(--muted);max-width:760px}.section{padding:32px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 16px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h3{margin:0 0 8px;font-size:18px}.panel p{margin:0;color:var(--muted)}
+.video{background:#0b1020;border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.video video{width:100%;height:100%}.video p{color:#c9d2ea}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}.shots img{width:100%;border-radius:12px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--muted);font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.metric{border:1px solid var(--line);border-radius:14px;padding:20px}
+.metric strong{display:block;font-size:30px;color:var(--accent)}.metric span{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--muted);font-size:14px}
+@media(max-width:760px){.grid,.metrics,.shots{grid-template-columns:1fr}.hero h1{font-size:30px}.gate form{flex-direction:column}}
+</style></head>
+<body>
+<header><div class="wrap"><a href="/"><img src="/images/brand/logo-light.svg" alt="NovaPunk LLC"></a><span class="tag">Private demo</span></div></header>
+<main class="wrap">
+  <div class="gate" id="gate">
+    <h1>Private demo</h1>
+    <p>This page is shared by invitation. Enter the passcode you received.</p>
+    <form id="form"><input id="pass" type="password" autocomplete="current-password" aria-label="Passcode" placeholder="Passcode" required><button>Open</button></form>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+  <div id="content" hidden></div>
+</main>
+<footer><div class="wrap">© 2026 Sungwon Son. Licensed to NovaPunk LLC. All rights reserved.<br>Confidential demo: please do not share, copy or reproduce this page, its video or its content without written permission.</div></footer>
+<script>
+const SALT = "zlV35rwRjpEJ9ve+eM6pCQ==", ITER = 600000;
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function keyFrom(pass) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(SALT), iterations: ITER, hash: "SHA-256"},
+    base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+}
+async function open(key, url) {          // file = 12-byte IV + AES-GCM ciphertext
+  const buf = new Uint8Array(await (await fetch(url, {cache: "no-store"})).arrayBuffer());
+  return crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12)}, key, buf.slice(12));
+}
+document.getElementById("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = document.getElementById("err"); err.textContent = "Checking…";
+  let key, html;
+  try { key = await keyFrom(document.getElementById("pass").value);
+        html = new TextDecoder().decode(await open(key, "/demo_s3/content.bin")); }
+  catch { err.textContent = "That passcode did not work."; return; }
+  document.getElementById("gate").hidden = true;
+  const c = document.getElementById("content"); c.innerHTML = html; c.hidden = false;
+  try {
+    const blob = new Blob([await open(key, "/demo_s3/video.bin")], {type: "video/mp4"});
+    const v = document.createElement("video");
+    v.controls = true; v.playsInline = true; v.src = URL.createObjectURL(blob);
+    document.getElementById("videoBox").replaceChildren(v);
+  } catch { document.getElementById("videoMsg").textContent = "The video could not be loaded."; }
+});
+</script>
+</body></html>
