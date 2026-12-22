@@ -40,7 +40,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var
 </main>
 <footer><div class="wrap">© 2026 Sungwon Son. Licensed to NovaPunk LLC. All rights reserved.<br>비공개 데모입니다. 서면 허락 없이 이 페이지와 영상, 내용을 공유하거나 복사, 재배포하지 말아 주세요.</div></footer>
 <script>
-const SALT = "CgqARkFQVAIdNGFRLfTHuQ==", ITER = 600000;
+const SALT = "6PWLP1/JK70kHuALa2E5QQ==", ITER = 600000;
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function keyFrom(pass) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
