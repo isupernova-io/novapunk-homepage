@@ -139,11 +139,6 @@ site text and official documents are in English (official documents also get a K
     /api/request now accepts "AI education content" (checked with a request whose timeline was invalid on purpose, so
     nothing was stored: it answered "Please choose a timeline."; an unknown service still gets "Please choose what you
     need."). Safe to push.
-20. 2026-12-18 Say3 private demo at `/demo_s3/` (owner: copyright notice "© 2026 Sungwon Son. Licensed to NovaPunk
-   LLC.", noindex, passcode, not linked from any page). This repository is public on GitHub, so only encrypted files
-   go here: `public/demo_s3/index.html` (passcode gate, robots noindex), `content.bin` and `video.bin` (AES-256-GCM,
-   key from the passcode by PBKDF2-SHA256 600,000 rounds, decrypted in the browser). The plain content and the builder
-   live in the private Say3 repo: `C:\dev\say3\site\demo_s3\` and `node C:\dev\say3\pipeline\demo_s3_build.mjs`
-   (asks for the passcode, never stores it). `firebase.json` adds X-Robots-Tag noindex and no-cache for `/demo_s3`.
-   Do not add the path to a sitemap, robots.txt or any menu. Tested locally with a throwaway passcode (wrong passcode
-   refused; right one shows the page, two images and the 2:03 video). Not committed.
+20. 2026-12-18 to 2026-12-22 the Say3 private demo was at `/demo_s3/` and `/demo_s3k/` (encrypted, passcode). Taken down
+   on 2026-12-22 (owner): the demo is now a separate site outside this repository. Do not add it back or link to it
+   from this site.
