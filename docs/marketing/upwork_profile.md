@@ -69,7 +69,7 @@ engineers with long experience commonly charge $80 to $150 on Upwork). Owner dec
    - Description: "Next.js site on Firebase Hosting with keyless CI/CD, a request form on Cloud Functions and Firestore
      with email notices, and Google Analytics 4 with region-based consent."
 3. **Retail marketing automation on Google Cloud (Walsh Retail case)** if the owner wants it shown:
-   - Link: the demo page on novapunkai.com (/demos/custom-ai-agents.html) and the blog series on isupernova.io.
+   - Link: the demo page on novapunkai.com (/demos/custom-ai-agents.html) and the blog series on isupernova.dev.
 
 ## 6. Project Catalog offers (fixed price, three tiers)
 

@@ -73,7 +73,7 @@
       },
       {
         "title": "Original Walsh Retail technical series",
-        "url": "https://isupernova.io/tech/"
+        "url": "https://isupernova.dev/#retail"
       }
     ],
     "related": "cloud-data-ai",
@@ -149,7 +149,7 @@
         "caption": "Actual offer-detail view from the supplied report, Figure 45. This shows prototype output records rather than a live dashboard."
       }
     ],
-    "sourceNote": "Based on Walsh Retail Marketing Automation - Sungwon Son, April-May 2026, with attribution to the original series at isupernova.io.",
+    "sourceNote": "Based on Walsh Retail Marketing Automation - Sungwon Son, April-May 2026, with attribution to the original series at isupernova.dev.",
     "systemOverview": {
       "intro": "The agent connects four responsibilities: ingesting business data, preparing a reusable analytical view, selecting and generating the next action, and delivering outputs with operational visibility. The Walsh Retail example shows how these responsibilities map to GCP and the AI components.",
       "layers": [
@@ -422,7 +422,7 @@
     "sources": [
       {
         "title": "Original technical research collection",
-        "url": "https://isupernova.io/tech/"
+        "url": "https://isupernova.dev/#business"
       }
     ],
     "sourceNote": "Figures and reported findings are drawn from Business World Models - Sungwon Son, Spring 2026.",
@@ -511,11 +511,11 @@
     "sources": [
       {
         "title": "Project Design & Architecture - original account",
-        "url": "https://isupernova.io/tech/part-1-building-a-practical-autonomous-ai-agent-on-gcp/"
+        "url": "https://isupernova.dev/writing/retail-agent-design/"
       },
       {
         "title": "Data Pipeline: CDC, ETL & Orchestration - original account",
-        "url": "https://isupernova.io/tech/part-2-building-a-practical-autonomous-ai-agent-on-gcp/"
+        "url": "https://isupernova.dev/writing/retail-agent-pipeline/"
       }
     ],
     "related": "custom-ai-agents",
